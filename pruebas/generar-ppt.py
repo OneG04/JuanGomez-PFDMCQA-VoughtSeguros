@@ -74,15 +74,15 @@ s = prs.slides.add_slide(BLANK); box(s, 0, 0, 13.333, 7.5, AZUL, shape=MSO_SHAPE
 txt(s, 0.8, 0.9, 11.5, 0.5, 'PROYECTO FINAL · QA con IA', 16, True, ROSA)
 txt(s, 0.8, 1.6, 11.5, 1.2, 'Portal Corredor Vought Seguros', 44, True, BLANCO)
 txt(s, 0.8, 2.8, 11.5, 0.8, 'Pruebas basadas en riesgo del portal de venta de Seguro Vehicular', 24, False, ROSA)
-txt(s, 0.8, 3.9, 11.5, 1.0, ['Caso de negocio: dar a Vought Seguros una decisión GO / NO-GO basada en evidencia', 'antes de lanzar el portal donde sus corredores cotizan y emiten pólizas.'], 16, False, BLANCO)
+txt(s, 0.8, 3.7, 11.8, 1.5, ['Caso de negocio: dar a Vought Seguros una decisión GO / NO-GO basada en evidencia antes de lanzar el portal donde sus corredores cotizan y emiten pólizas.', 'Enfoque: QA con IA bajo el modelo Human in the loop (la IA propone, una persona decide y aprueba) y automatización de los casos críticos con Playwright (BDD).'], 16, False, BLANCO)
 txt(s, 0.8, 5.3, 11.5, 1.4, ['Alumno(a): JUAN GOMEZ GRANDEZ', 'Repositorio GitHub: https://github.com/OneG04/JuanGomez-PFDMCQA-VoughtSeguros', f"Fecha de ejecución: {R['fecha']}"], 16, True, BLANCO)
 
 # 2. Caso de negocio
 s = prs.slides.add_slide(BLANK); header(s, 'Caso de negocio')
 txt(s, 0.6, 1.2, 6, 0.4, 'El problema', 18, True, AZUL)
-bullets(s, 0.6, 1.7, 6.0, 3.6, ['Vought Seguros vende seguro vehicular a través de corredores; el portal es donde se concreta la venta.', 'Maneja dinero y datos personales y hay poco tiempo de QA.', 'Riesgos: pólizas o cobros duplicados, cobro sin póliza (o al revés), exposición de datos, ventas perdidas por fallos de flujo.'], 14)
+bullets(s, 0.6, 1.7, 6.0, 3.6, ['Vought Seguros vende seguro vehicular a través de corredores; el portal es donde se concreta la venta.', 'Maneja dinero y datos personales: un error afecta directamente al cliente y a la aseguradora.', 'Riesgos: pólizas o cobros duplicados, cobro sin póliza (o al revés), exposición de datos, ventas perdidas por fallos de flujo.'], 14)
 txt(s, 7.0, 1.2, 6, 0.4, 'Lo que buscamos', 18, True, AZUL)
-bullets(s, 7.0, 1.7, 5.8, 3.6, ['Auditar las Historias de Usuario antes de probar.', 'Priorizar las pruebas según el riesgo de negocio.', 'Ejecutar los casos y mostrar evidencia.', 'Descubrir con exploración lo que los casos no cubren.'], 14)
+bullets(s, 7.0, 1.7, 5.8, 3.6, ['Auditar las Historias de Usuario antes de probar.', 'Priorizar las pruebas según el riesgo de negocio.', 'Ejecutar los casos y mostrar evidencia.', 'Descubrir con exploración lo que los casos no cubren.', 'Automatizar los casos críticos con Playwright, para repetirlos sin esfuerzo.', 'Trabajar con IA bajo Human in the loop: una persona valida cada decisión clave.'], 14)
 box(s, 0.6, 5.5, 12.1, 1.3, RGBColor(0xE8, 0xF5, 0xEC), VERDE)
 txt(s, 0.8, 5.6, 11.7, 1.2, ['Criterio de éxito', 'Todos los casos P1 aprobados, ningún defecto abierto en pago y emisión, cada requerimiento trazable a un caso con evidencia, y un dictamen GO / NO-GO con supuestos y límites declarados.'], 14)
 
@@ -107,6 +107,15 @@ F = [('Acceso', 'Login con usuario y contraseña; pantallas solo con sesión.'),
 for i, (n, d) in enumerate(F):
     cx, cy = 0.5 + (i % 2) * 6.2, 1.3 + (i // 2) * 1.35
     box(s, cx, cy, 6.0, 1.2, GRIS, BORDE); txt(s, cx + 0.15, cy + 0.08, 5.7, 0.4, n, 15, True, AZUL); txt(s, cx + 0.15, cy + 0.5, 5.7, 0.7, d, 12)
+
+# Human in the loop
+s = prs.slides.add_slide(BLANK); header(s, 'Cómo trabajamos: IA con Human in the loop')
+txt(s, 0.6, 1.1, 12.2, 0.6, 'La IA (skills y agentes de Claude) hace el trabajo pesado; una persona define las reglas, resuelve las dudas y aprueba antes de avanzar. La IA nunca se aprueba a sí misma.', 14)
+box(s, 0.5, 1.9, 6.0, 3.6, GRIS, BORDE); txt(s, 0.7, 2.0, 5.6, 0.4, 'La IA propone', 17, True, AZUL)
+bullets(s, 0.7, 2.5, 5.6, 3.0, ['Auditoría de las Historias de Usuario (INVEST, edge cases).', 'Casos de prueba en Gherkin y estrategia basada en riesgos.', 'Charters y hallazgos de las sesiones exploratorias.', 'Lista de casos críticos a automatizar y la suite Playwright.'], 13)
+box(s, 6.8, 1.9, 6.0, 3.6, RGBColor(0xE8, 0xF5, 0xEC), VERDE); txt(s, 7.0, 2.0, 5.6, 0.4, 'La persona decide', 17, True, VERDE)
+bullets(s, 7.0, 2.5, 5.6, 3.0, ['Quality Gate 1: el PO responde las dudas de la auditoría (orden de bandeja, edad, cuotas, placa...).', 'Aprueba por chat la lista de 10 casos a automatizar (10 dic 2026); sin esa aprobación el agente automatizador no arranca.', 'Confirma los supuestos pendientes: tarjetas de prueba (S-01) y regla de edad (S-02).'], 13)
+txt(s, 0.6, 5.8, 12.2, 1.0, 'Resultado: velocidad de la IA con el criterio y la responsabilidad de una persona sobre las decisiones de negocio.', 15, True, AZUL)
 
 # 5. Estrategia basada en riesgos
 s = prs.slides.add_slide(BLANK); header(s, 'Estrategia basada en riesgos')
@@ -146,7 +155,7 @@ tabla(s, 3.3, ['Prioridad', 'Casos', 'Técnicas', 'Cobertura'], [2.0, 1.3, 5.0, 
     ('P2 Alto', R['porPrioridad']['P2']['t'], 'BVA, partición de equivalencia, seguridad OWASP básica', 'Acceso, cotización, emisión, bandeja'),
     ('P3 Medio', R['porPrioridad']['P3']['t'], 'Happy path', 'Mensajes y Chrome'),
     ('P4 Bajo', R['porPrioridad']['P4']['t'], 'Smoke', 'Dashboard y navegación')], size=12, alto=0.55)
-txt(s, 0.6, 6.2, 12.2, 0.9, 'Cada caso tiene evidencia propia (request/response o DOM) en resultados_qa/evidencias/. Los casos están en formato Gherkin (BDD) con datos concretos.', 13)
+txt(s, 0.6, 6.2, 12.2, 0.9, 'Cada caso tiene evidencia propia (request/response o DOM) en resultados_qa/evidencias/. Los casos están en formato Gherkin (BDD) con datos concretos. De ellos, los 10 más críticos se automatizaron con Playwright (ver Parte 3).', 13)
 
 # 2. Resumen general
 s = prs.slides.add_slide(BLANK); header(s, 'Resumen general de la ejecución')
@@ -253,18 +262,59 @@ for a, b, c_ in filas:
     box(s, 0.5, y, 12.3, 0.62, GRIS, shape=MSO_SHAPE.RECTANGLE); txt(s, 0.6, y + 0.1, 2.3, 0.4, a, 14, True, AZUL); txt(s, 3.0, y + 0.1, 7.2, 0.4, b, 14); txt(s, 10.3, y + 0.1, 2.4, 0.4, c_, 12, False, font='Consolas'); y += 0.7
 txt(s, 0.6, y + 0.1, 12, 0.5, 'Todos los valores se comportaron según lo esperado. Edad 18 y 70 dependen del supuesto S-02.', 13, True, VERDE)
 
+# PARTE 3 · Automatización con Playwright
+s = prs.slides.add_slide(BLANK); box(s, 0, 0, 13.333, 7.5, AZUL, shape=MSO_SHAPE.RECTANGLE)
+txt(s, 0.8, 2.6, 11.5, 1, 'PARTE 3', 40, True, ROSA); txt(s, 0.8, 3.5, 11.5, 1, 'Automatización de los casos críticos con Playwright', 30, True, BLANCO)
+
+s = prs.slides.add_slide(BLANK); header(s, 'Enfoque de la automatización', 'PARTE 3 · PLAYWRIGHT')
+FLUJO = [('Matriz de casos + riesgo', 'Agente analista'), ('Lista de 10 casos', 'Críticos, sin repetir'), ('Aprobación humana', 'Por chat, 10 dic'), ('Suite automatizada', 'Agente automatizador'), ('Reporte HTML/JSON', 'Para negocio')]
+x = 0.5
+for i, (n, d_) in enumerate(FLUJO):
+    col = RGBColor(0xE8, 0xF5, 0xEC) if i == 2 else GRIS
+    box(s, x, 1.3, 2.3, 1.2, col, VERDE if i == 2 else BORDE); txt(s, x + 0.05, 1.38, 2.2, 0.5, n, 13, True, VERDE if i == 2 else AZUL, PP_ALIGN.CENTER); txt(s, x + 0.05, 1.95, 2.2, 0.5, d_, 11, False, TEXTO, PP_ALIGN.CENTER); x += 2.5
+txt(s, 0.6, 2.8, 6, 0.4, 'Tecnología', 17, True, AZUL)
+bullets(s, 0.6, 3.3, 6.0, 3.6, ['Playwright: navegador (Chromium) para los casos WEB y cliente HTTP para los casos API.', 'Cucumber con Gherkin en español: cada escenario se lee como lenguaje de negocio.', 'TypeScript con Page Objects (Login, Dashboard, Cotizar, Emitir, Bandeja).'], 13)
+txt(s, 7.0, 2.8, 6, 0.4, 'Decisiones de diseño', 17, True, AZUL)
+bullets(s, 7.0, 3.3, 5.8, 3.6, ['Un caso por medio de pago (contado y tarjeta) y una pareja WEB + API por flujo.', 'Placa única por ejecución: los casos se repiten sin reiniciar datos.', 'Credenciales y tarjeta solo por variables de entorno; la traza se pausa al escribir la tarjeta.', 'Ejecución en serie y sin reintentos automáticos: un fallo nunca se oculta.'], 13)
+
+s = prs.slides.add_slide(BLANK); header(s, 'Casos priorizados y automatizados', 'PARTE 3 · PLAYWRIGHT')
+tabla(s, 1.2, ['Orden', 'ID', 'Flujo', 'Pago', 'Capa', 'I×P'], [0.9, 3.6, 3.4, 1.6, 1.4, 1.4], [
+    ('1', 'CP-01-WEB-TARJETA', 'Emitir póliza', 'Tarjeta', 'WEB', '20'), ('2', 'CP-01-API-TARJETA', 'Emitir póliza', 'Tarjeta', 'API', '20'),
+    ('3', 'CP-02-WEB-CONTADO', 'Emitir póliza', 'Contado', 'WEB', '15'), ('4', 'CP-02-API-CONTADO', 'Emitir póliza', 'Contado', 'API', '15'),
+    ('5', 'CP-03-WEB-CONTADO', 'Cotizar', 'Contado', 'WEB', '15'), ('6', 'CP-03-WEB-TARJETA', 'Cotizar', 'Tarjeta', 'WEB', '15'),
+    ('7', 'CP-03-API-CONTADO', 'Cotizar', 'Contado', 'API', '15'), ('8', 'CP-03-API-TARJETA', 'Cotizar', 'Tarjeta', 'API', '15'),
+    ('9', 'CP-04-WEB', 'Consultar bandeja', 'No aplica', 'WEB', '12'), ('10', 'CP-04-API', 'Consultar bandeja', 'No aplica', 'API', '12')], size=12, alto=0.38)
+txt(s, 0.6, 6.3, 12.2, 0.9, 'Se eligieron los flujos que cierran la venta (emitir, cotizar y consultar). El login es precondición, no un caso. Cada escenario enlaza sus TC de origen de la matriz.', 13)
+
+s = prs.slides.add_slide(BLANK); header(s, 'Resultados de la ejecución con Playwright', 'PARTE 3 · PLAYWRIGHT')
+card(s, 0.6, 1.3, 2.9, 1.6, 10, 'Escenarios automatizados', AZUL)
+card(s, 3.7, 1.3, 2.9, 1.6, '10 / 10', 'Aprobados', VERDE)
+card(s, 6.8, 1.3, 2.9, 1.6, 3, 'Ejecuciones seguidas sin fallos', VERDE)
+card(s, 9.9, 1.3, 2.9, 1.6, '~5.5 s', 'Tiempo de la suite completa', AZUL)
+tabla(s, 3.3, ['Capa', 'Escenarios', 'Resultado', 'Tiempo aprox.', 'Qué valida'], [1.5, 1.7, 1.8, 2.0, 5.3], [
+    ('WEB (navegador)', '5', '5 aprobados', '~1 s por escenario', 'Flujo real del corredor: pantallas, precarga, estados y bandeja'),
+    ('API (endpoints)', '5', '5 aprobados', '< 0.1 s por escenario', 'Contratos de cotización, emisión y listado; sin datos de tarjeta en respuestas')], size=12, alto=0.6)
+txt(s, 0.6, 5.2, 12.2, 1.6, ['Fecha: 10 dic 2026 · entorno local · Chromium. Reporte para negocio: reports/cucumber.html (se genera al correr la suite).', 'Cobertura: emisión con tarjeta y al contado, cotización con ambos medios de pago y consulta en la bandeja, en WEB y API.', 'Alcance: 10 casos críticos, no los 81. Los 81 se ejecutaron con los scripts y el navegador integrado (Parte 1 y 2).'], 13)
+
+s = prs.slides.add_slide(BLANK); header(s, 'Así se lee un caso automatizado (Gherkin)', 'PARTE 3 · PLAYWRIGHT')
+txt(s, 0.6, 1.15, 12, 0.4, 'CP-01-WEB-TARJETA · Emitir póliza con tarjeta (TC de origen: TC-058, 055, 043, 052, 037)', 14, True, AZUL)
+box(s, 0.6, 1.7, 12.1, 4.5, RGBColor(0x1C, 0x27, 0x33), shape=MSO_SHAPE.RECTANGLE)
+GH = ['Escenario: CP-01 Emitir póliza con tarjeta (Web)', '  Dado que el corredor inició sesión en el portal', '  Y que existe una cotización pendiente de emisión con pago en tarjeta en 4 cuotas', '  Cuando el corredor elige emitir esa cotización desde la bandeja de ventas', '  Y el corredor paga con una tarjeta válida de prueba y emite la póliza', '  Entonces el sistema confirma que la póliza fue emitida', '  Y se muestra un número de póliza', '  Y los datos de la tarjeta no quedan en pantalla', '  Cuando el corredor vuelve a la bandeja de ventas', '  Entonces la bandeja muestra la cotización como emitida con el mismo número de póliza y sin opción de emitir']
+txt(s, 0.8, 1.8, 11.7, 4.3, GH, 13, False, RGBColor(0xC8, 0xF7, 0xC5), font='Consolas')
+txt(s, 0.6, 6.4, 12.2, 0.8, 'Una persona de negocio puede leer y validar el escenario sin saber programar; el detalle técnico vive en los step definitions.', 13, True, VERDE)
+
 # Conclusiones y recomendaciones
 s = prs.slides.add_slide(BLANK); header(s, 'Conclusiones y recomendaciones')
 txt(s, 0.6, 1.2, 6, 0.4, 'Conclusiones', 18, True, AZUL)
-bullets(s, 0.6, 1.7, 6.0, 5.0, [f"{R['passed']} de {R['total']} casos aprobados; 19 de 19 críticos (P1) en verde.", 'La exploración encontró lo que los casos formales no vieron: 7 hallazgos, ya corregidos y reverificados.', 'La auditoría de las HU eliminó ambigüedades antes de probar y dio origen a los supuestos S-01 y S-02.', 'La priorización por riesgo concentró el 80 % del esfuerzo donde un fallo cuesta más.', 'Dictamen: GO condicionado, solo para el sistema de pruebas.'], 14)
+bullets(s, 0.6, 1.7, 6.0, 5.0, [f"{R['passed']} de {R['total']} casos aprobados; 19 de 19 críticos (P1) en verde.", 'La exploración encontró lo que los casos formales no vieron: 7 hallazgos, ya corregidos y reverificados.', 'La auditoría de las HU eliminó ambigüedades antes de probar y dio origen a los supuestos S-01 y S-02.', 'La priorización por riesgo concentró el 80 % del esfuerzo donde un fallo cuesta más.', 'Los 10 casos críticos quedaron automatizados con Playwright: 10 de 10 aprobados en 3 ejecuciones seguidas.', 'Human in the loop: la IA aceleró el trabajo y las decisiones de negocio las tomó una persona.', 'Dictamen: GO condicionado, solo para el sistema de pruebas.'], 13)
 txt(s, 7.0, 1.2, 6, 0.4, 'Recomendaciones', 18, True, AZUL)
-bullets(s, 7.0, 1.7, 5.8, 3.4, ['Que el PO confirme las tarjetas aprobadas/rechazadas (S-01) y la regla de edad 18 y 70 (S-02).', 'Confirmar formatos de edad y nombre y la política de bloqueo de login (5 intentos, 60 s).', 'Repetir las pruebas de acceso con más de un corredor (IDOR y concurrencia).', 'Agregar límite de intentos por IP y probar con una pasarela de pago real.'], 14)
+bullets(s, 7.0, 1.7, 5.8, 3.4, ['Que el PO confirme las tarjetas aprobadas/rechazadas (S-01) y la regla de edad 18 y 70 (S-02).', 'Confirmar formatos de edad y nombre y la política de bloqueo de login (5 intentos, 60 s).', 'Repetir las pruebas de acceso con más de un corredor (IDOR y concurrencia).', 'Agregar límite de intentos por IP y probar con una pasarela de pago real.', 'Integrar la suite Playwright a un pipeline y sumar monitoreo sintético (MON-01, MON-02), hoy pendientes de aprobación.'], 13)
 box(s, 7.0, 5.2, 5.8, 1.5, RGBColor(0xFF, 0xF8, 0xE5), AMBAR)
 txt(s, 7.15, 5.25, 5.5, 1.4, 'Limitación: el sistema se construyó desde los mismos requerimientos que originaron los casos. El 100 % demuestra coherencia con el requerimiento, no ausencia de defectos en un sistema independiente.', 12, True, AMBAR)
 
 # Cierre
 s = prs.slides.add_slide(BLANK); header(s, 'Entregables y trazabilidad')
-txt(s, 0.6, 1.4, 12, 4.5, ['• Reporte detallado: resultados_qa/reporte_ejecucion_casos.md', '• Evidencias por caso: resultados_qa/evidencias/TC-001 … TC-081 (HTTP/DOM, datos sensibles enmascarados)', '• Datos consolidados: resultados_qa/resultados.json', '• Casos de API reproducibles: pruebas/casos-api.js (node casos-api.js)', '• Sesiones exploratorias SBTM: resultados_qa/exploratorias/', '• Diseño de pruebas y riesgos: 03-auditoria-fase1.md y 04-diseno-pruebas-fases-2-a-4.md', '', 'Limitaciones: sin capturas de imagen; exploratorias ejecutadas con simulación de red (no modo offline real); IDOR entre corredores no verificable con un solo corredor.'], 16)
+txt(s, 0.6, 1.4, 12, 4.5, ['• Reporte detallado: resultados_qa/reporte_ejecucion_casos.md', '• Evidencias por caso: resultados_qa/evidencias/TC-001 … TC-081 (HTTP/DOM, datos sensibles enmascarados)', '• Datos consolidados: resultados_qa/resultados.json', '• Casos de API reproducibles: pruebas/casos-api.js (node casos-api.js)', '• Sesiones exploratorias SBTM: resultados_qa/exploratorias/', '• Automatización Playwright + Cucumber: automatizacion/ (casos aprobados en priorizacion/casos-priorizados.md)', '• Diseño de pruebas y riesgos: 03-auditoria-fase1.md y 04-diseno-pruebas-fases-2-a-4.md', '', 'Limitaciones: sin capturas de imagen; exploratorias ejecutadas con simulación de red (no modo offline real); IDOR entre corredores no verificable con un solo corredor.'], 16)
 
 prs.save(os.path.join(OUT, 'presentacion_ejecutiva_qa.pptx'))
 print('slides:', len(prs.slides))
