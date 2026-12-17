@@ -75,7 +75,7 @@ txt(s, 0.8, 0.9, 11.5, 0.5, 'PROYECTO FINAL · QA con IA', 16, True, ROSA)
 txt(s, 0.8, 1.6, 11.5, 1.2, 'Portal Corredor Vought Seguros', 44, True, BLANCO)
 txt(s, 0.8, 2.8, 11.5, 0.8, 'Pruebas basadas en riesgo del portal de venta de Seguro Vehicular', 24, False, ROSA)
 txt(s, 0.8, 3.9, 11.5, 1.0, ['Caso de negocio: dar a Vought Seguros una decisión GO / NO-GO basada en evidencia', 'antes de lanzar el portal donde sus corredores cotizan y emiten pólizas.'], 16, False, BLANCO)
-txt(s, 0.8, 5.3, 11.5, 1.4, ['Alumno(a): [NOMBRE DEL ALUMNO(A)]', 'Repositorio GitHub: [URL DEL REPOSITORIO]', f"Fecha de ejecución: {R['fecha']}"], 16, True, BLANCO)
+txt(s, 0.8, 5.3, 11.5, 1.4, ['Alumno(a): JUAN GOMEZ GRANDEZ', 'Repositorio GitHub: https://github.com/OneG04/JuanGomez-PFDMCQA-VoughtSeguros', f"Fecha de ejecución: {R['fecha']}"], 16, True, BLANCO)
 
 # 2. Caso de negocio
 s = prs.slides.add_slide(BLANK); header(s, 'Caso de negocio')
