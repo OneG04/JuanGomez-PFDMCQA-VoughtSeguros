@@ -1,0 +1,497 @@
+[
+  {
+    "id": "TC-005",
+    "estado": "PASSED",
+    "obtenido": "input#clave type=\"password\"; el valor escrito (11 caracteres) no se muestra como texto",
+    "evidencia": {
+      "tipoInput": "password",
+      "longitudValor": 11,
+      "outerHTML": "<input id=\"clave\" name=\"clave\" type=\"password\" autocomplete=\"current-password\">"
+    },
+    "ms": 0,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-004",
+    "estado": "PASSED",
+    "obtenido": "mensaje: \"Ingrese su usuario y contraseña (campos obligatorios)\"; ruta: /login; peticiones al servidor: 0",
+    "evidencia": {
+      "mensaje": "Ingrese su usuario y contraseña (campos obligatorios)",
+      "ruta": "/login",
+      "peticiones": 0
+    },
+    "ms": 416,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-078",
+    "estado": "PASSED",
+    "obtenido": "intentos 1–5: \"Usuario o contraseña incorrectos\"; intento 6: \"Demasiados intentos fallidos. Espere un momento e intente nuevamente.\"; botón habilitado: true",
+    "evidencia": {
+      "mensajes": [
+        "Usuario o contraseña incorrectos",
+        "Usuario o contraseña incorrectos",
+        "Usuario o contraseña incorrectos",
+        "Usuario o contraseña incorrectos",
+        "Usuario o contraseña incorrectos",
+        "Demasiados intentos fallidos. Espere un momento e intente nuevamente."
+      ],
+      "botonHabilitado": true
+    },
+    "ms": 2890,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-010",
+    "estado": "PASSED",
+    "obtenido": "columnas: ID | Contratante | Marca | Placa | Estado | Nº de póliza | Acción; póliza Emitida=POL-02999865, Cotizada=—, Rechazada=—",
+    "evidencia": {
+      "columnas": [
+        "ID",
+        "Contratante",
+        "Marca",
+        "Placa",
+        "Estado",
+        "Nº de póliza",
+        "Acción"
+      ],
+      "filas": [
+        {
+          "id": "360265",
+          "placa": "COT001",
+          "estado": "Cotizada",
+          "poliza": "—",
+          "emitir": true
+        },
+        {
+          "id": "393775",
+          "placa": "REJ001",
+          "estado": "Rechazada",
+          "poliza": "—",
+          "emitir": true
+        },
+        {
+          "id": "483913",
+          "placa": "EMI001",
+          "estado": "Emitida",
+          "poliza": "POL-02999865",
+          "emitir": false
+        }
+      ]
+    },
+    "ms": 741,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-015",
+    "estado": "PASSED",
+    "obtenido": "EMITIR visible → Cotizada: true; Rechazada: true; Emitida: false",
+    "evidencia": {
+      "filas": [
+        {
+          "estado": "Cotizada",
+          "emitir": true
+        },
+        {
+          "estado": "Rechazada",
+          "emitir": true
+        },
+        {
+          "estado": "Emitida",
+          "emitir": false
+        }
+      ]
+    },
+    "ms": 0,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-016",
+    "estado": "PASSED",
+    "obtenido": "Bandeja (href /cotizar) → /cotizar, formulario vacío: true; Dashboard (href /cotizar) → /cotizar, formulario vacío: true",
+    "evidencia": {
+      "bandeja": {
+        "href": "/cotizar",
+        "ruta": "/cotizar",
+        "vacio": true
+      },
+      "dashboard": {
+        "href": "/cotizar",
+        "ruta": "/cotizar",
+        "vacio": true
+      }
+    },
+    "ms": 2197,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-008",
+    "estado": "PASSED",
+    "obtenido": "Venta vehicular: visible=true, va a /ventas; Nueva cotización: visible=true, va a /cotizar",
+    "evidencia": {
+      "opciones": [
+        {
+          "opcion": "Venta vehicular",
+          "visible": true,
+          "ruta": "/ventas",
+          "esperada": "/ventas"
+        },
+        {
+          "opcion": "Nueva cotización",
+          "visible": true,
+          "ruta": "/cotizar",
+          "esperada": "/cotizar"
+        }
+      ]
+    },
+    "ms": 2932,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-072",
+    "estado": "PASSED",
+    "obtenido": "Enter selecciona Básico (aria-checked=true); Espacio selecciona Premium (aria-checked=true) y deselecciona Básico; role=\"radio\"",
+    "evidencia": {
+      "enter": {
+        "sel": true,
+        "aria": "true"
+      },
+      "espacio": {
+        "sel": true,
+        "aria": "true",
+        "basicoDes": true
+      }
+    },
+    "ms": 3,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-080",
+    "estado": "PASSED",
+    "obtenido": "Enter avanza: Paso 1→2 de cotización: true; Paso 2→3: true; Paso 1→2 de emisión: true",
+    "evidencia": {
+      "cotizarPaso1aPaso2": true,
+      "cotizarPaso2aPaso3": true,
+      "emisionPaso1aPaso2": true
+    },
+    "ms": 745,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-081",
+    "estado": "PASSED",
+    "obtenido": "Sin scroll horizontal a 500 y 375 px en Bandeja (con nombre de 80 caracteres), Cotizar, Dashboard y Login; paginación visible: true",
+    "evidencia": {
+      "medidas": {
+        "/ventas@500": {
+          "desborda": false,
+          "scrollWidth": 482,
+          "clientWidth": 482
+        },
+        "/cotizar@500": {
+          "desborda": false,
+          "scrollWidth": 482,
+          "clientWidth": 482
+        },
+        "/dashboard@500": {
+          "desborda": false,
+          "scrollWidth": 497,
+          "clientWidth": 497
+        },
+        "/login@500": {
+          "desborda": false,
+          "scrollWidth": 497,
+          "clientWidth": 497
+        },
+        "/ventas@375": {
+          "desborda": false,
+          "scrollWidth": 357,
+          "clientWidth": 357
+        },
+        "/cotizar@375": {
+          "desborda": false,
+          "scrollWidth": 357,
+          "clientWidth": 357
+        },
+        "/dashboard@375": {
+          "desborda": false,
+          "scrollWidth": 372,
+          "clientWidth": 372
+        },
+        "/login@375": {
+          "desborda": false,
+          "scrollWidth": 372,
+          "clientWidth": 372
+        }
+      },
+      "paginacionVisible": true
+    },
+    "ms": 6742,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-025",
+    "estado": "PASSED",
+    "obtenido": "mensaje: \"Seleccione un plan\"; sigue en Paso 1: true",
+    "evidencia": {
+      "mensaje": "Seleccione un plan",
+      "paso1Visible": true,
+      "paso2Visible": false
+    },
+    "ms": 0,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-026",
+    "estado": "PASSED",
+    "obtenido": "opciones del listbox: 1,2,3,4,5,6,7,8 (sin 0 ni 9)",
+    "evidencia": {
+      "opciones": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    "ms": 0,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-028",
+    "estado": "PASSED",
+    "obtenido": "mensaje: \"Complete marca, modelo, uso y número de pasajeros\"; sigue en Paso 2: true",
+    "evidencia": {
+      "mensaje": "Complete marca, modelo, uso y número de pasajeros",
+      "paso2Visible": true,
+      "paso3Visible": false
+    },
+    "ms": 1,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-033",
+    "estado": "PASSED",
+    "obtenido": "listbox cuotas: 0,1,2,3,4,5,6,7,8,9,10; deshabilitado sin tarjeta: true; habilitado con Tarjeta: true; 11 ofrecido: false",
+    "evidencia": {
+      "opciones": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "deshabilitadoAntes": true,
+      "habilitadoConTarjeta": true
+    },
+    "ms": 0,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-027",
+    "estado": "PASSED",
+    "obtenido": "placa precargada en Paso 2: UI1234; placa editada: XYZ789; Bandeja muestra: XYZ789 (id 629405)",
+    "evidencia": {
+      "precargada": "UI1234",
+      "bandejaPrimeraFila": {
+        "id": "629405",
+        "contratante": "Ana Prueba",
+        "marca": "Kia",
+        "modelo": "Rio",
+        "placa": "XYZ789",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Premium",
+        "prima": 1800,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 5,
+        "medioPago": "Tarjeta",
+        "cuotas": 2,
+        "creadoEn": "2026-12-09T22:21:02.760Z",
+        "datosContratante": null
+      }
+    },
+    "ms": 914,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-034",
+    "estado": "PASSED",
+    "obtenido": "resumen: ID de cotización | 629405 | Estado | Cotizada | Nº de póliza | — | Contratante | Ana Prueba | DNI | 45879632 | Plan | Premium · S/ 1,800 anual | Placa | XYZ789 | Vehículo | Kia Rio | Uso | Particular | Pasajeros | 5 | Forma de pago | Tarjeta · 2 cuotas sin intereses",
+    "evidencia": {
+      "resumen": "ID de cotización | 629405 | Estado | Cotizada | Nº de póliza | — | Contratante | Ana Prueba | DNI | 45879632 | Plan | Premium · S/ 1,800 anual | Placa | XYZ789 | Vehículo | Kia Rio | Uso | Particular | Pasajeros | 5 | Forma de pago | Tarjeta · 2 cuotas sin intereses",
+      "id": "629405"
+    },
+    "ms": 2,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-036",
+    "estado": "PASSED",
+    "obtenido": "ruta /ventas; primera fila: 629405 | Ana Prueba | Kia | XYZ789 | Cotizada | — | EMITIR",
+    "evidencia": {
+      "ruta": "/ventas",
+      "primeraFila": [
+        "629405",
+        "Ana Prueba",
+        "Kia",
+        "XYZ789",
+        "Cotizada",
+        "—",
+        "EMITIR"
+      ]
+    },
+    "ms": 735,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-052",
+    "estado": "PASSED",
+    "obtenido": "DNI precargado: 45879632; nombre precargado: Ana Prueba",
+    "evidencia": {
+      "dni": "45879632",
+      "nombre": "Ana Prueba",
+      "medio": "Tarjeta",
+      "cuotas": "2",
+      "tarjetaVisible": true
+    },
+    "ms": 1251,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-055",
+    "estado": "PASSED",
+    "obtenido": "medio heredado: Tarjeta; cuotas: 2; formulario de tarjeta visible: true",
+    "evidencia": {
+      "dni": "45879632",
+      "nombre": "Ana Prueba",
+      "medio": "Tarjeta",
+      "cuotas": "2",
+      "tarjetaVisible": true
+    },
+    "ms": 1251,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-042",
+    "estado": "PASSED",
+    "obtenido": "dos clics seguidos → peticiones validar-emision: 1; botón deshabilitado: true; ruta final: /emitir/369714",
+    "evidencia": {
+      "peticionesValidar": 1,
+      "botonDeshabilitado": true,
+      "ruta": "/emitir/369714"
+    },
+    "ms": 944,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-070",
+    "estado": "PASSED",
+    "obtenido": "flujo completo en Chrome 156.0.8078.129 (navegador integrado, Chromium); póliza POL-89994872. Limitación: no se verificó que sea la última versión pública de Chrome",
+    "evidencia": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/18.57950.1 Chrome/156.0.8078.129 Safari/537.36 MSIX",
+      "polizaGenerada": "POL-89994872"
+    },
+    "ms": 905,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-041",
+    "estado": "PASSED",
+    "obtenido": "tras Atrás→/ventas y Adelante→ /emitir: mensaje \"Esta cotización ya fue emitida Volver a Venta vehicular\"; formulario visible: false; póliza sin cambio: POL-89994872; reenvío por API HTTP 409",
+    "evidencia": {
+      "atras": "/ventas",
+      "mensaje": "Esta cotización ya fue emitida Volver a Venta vehicular",
+      "formularioVisible": false,
+      "polizaOriginal": "POL-89994872",
+      "polizaActual": "POL-89994872",
+      "reenvioApi": 409
+    },
+    "ms": 1663,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-073",
+    "estado": "PASSED",
+    "obtenido": "emisión sin red: mensaje \"No pudimos conectar con el servidor. Revise su conexión e intente nuevamente.\", botón deshabilitado=false, excepciones sin manejar=0; al restablecer la red el reintento emite (POL-25914558); login sin red: \"No pudimos conectar con el servidor. Revise su conexión e intente nuevamente.\", botón deshabilitado=false",
+    "evidencia": {
+      "mensaje": "No pudimos conectar con el servidor. Revise su conexión e intente nuevamente.",
+      "botonDeshabilitado": false,
+      "rechazosSinManejar": 0,
+      "reintento": {
+        "pantallaFinal": true,
+        "poliza": "POL-25914558"
+      },
+      "loginSinRed": {
+        "mensaje": "No pudimos conectar con el servidor. Revise su conexión e intente nuevamente.",
+        "botonDeshabilitado": false
+      }
+    },
+    "ms": 3782,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-074",
+    "estado": "PASSED",
+    "obtenido": "respuesta perdida tras emitir: servidor Emitida POL-43027529; la pantalla muestra \"Póliza emitida correctamente (recuperada tras un corte de conexión)\" con póliza POL-43027529; botón deshabilitado=false",
+    "evidencia": {
+      "estadoServidor": "Emitida",
+      "polizaServidor": "POL-43027529",
+      "pantallaFinalVisible": true,
+      "polizaMostrada": "POL-43027529",
+      "titulo": "Póliza emitida correctamente (recuperada tras un corte de conexión)",
+      "botonDeshabilitado": false
+    },
+    "ms": 1945,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-059",
+    "estado": "PASSED",
+    "obtenido": "emisión con tarjeta OK; campos vaciados: true; número completo en pantalla final: false, Bandeja: false, API: false, almacenamiento/cookies: false",
+    "evidencia": {
+      "camposVacios": true,
+      "enPantallaFinal": false,
+      "enBandeja": false,
+      "enApi": false,
+      "enAlmacenamientoNavegador": false
+    },
+    "ms": 2408,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-069",
+    "estado": "PASSED",
+    "obtenido": "nombre guardado como texto; <script> en la tabla: 0; <img> inyectados: 0; onerror ejecutado: false",
+    "evidencia": {
+      "scriptsEnDom": 0,
+      "imgEnDom": 0,
+      "xssEjecutado": false
+    },
+    "ms": 1255,
+    "via": "UI (Chrome, navegador integrado)"
+  },
+  {
+    "id": "TC-009",
+    "estado": "PASSED",
+    "obtenido": "tras Cerrar sesión: /login; tras Atrás: /login; encabezado interno visible: false; GET /api/cotizaciones HTTP 401",
+    "evidencia": {
+      "trasLogout": "/login",
+      "trasAtras": "/login",
+      "pantallaInternaVisible": false,
+      "apiSinSesion": 401
+    },
+    "ms": 3963,
+    "via": "UI (Chrome, navegador integrado)"
+  }
+]

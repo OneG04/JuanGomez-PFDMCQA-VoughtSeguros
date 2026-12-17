@@ -1,0 +1,45 @@
+{
+  "medidas": {
+    "/ventas@500": {
+      "desborda": false,
+      "scrollWidth": 482,
+      "clientWidth": 482
+    },
+    "/cotizar@500": {
+      "desborda": false,
+      "scrollWidth": 482,
+      "clientWidth": 482
+    },
+    "/dashboard@500": {
+      "desborda": false,
+      "scrollWidth": 497,
+      "clientWidth": 497
+    },
+    "/login@500": {
+      "desborda": false,
+      "scrollWidth": 497,
+      "clientWidth": 497
+    },
+    "/ventas@375": {
+      "desborda": false,
+      "scrollWidth": 357,
+      "clientWidth": 357
+    },
+    "/cotizar@375": {
+      "desborda": false,
+      "scrollWidth": 357,
+      "clientWidth": 357
+    },
+    "/dashboard@375": {
+      "desborda": false,
+      "scrollWidth": 372,
+      "clientWidth": 372
+    },
+    "/login@375": {
+      "desborda": false,
+      "scrollWidth": 372,
+      "clientWidth": 372
+    }
+  },
+  "paginacionVisible": true
+}

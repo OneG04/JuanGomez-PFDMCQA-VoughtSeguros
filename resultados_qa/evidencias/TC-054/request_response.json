@@ -1,0 +1,174 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "ABC123",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "254939",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "ABC123",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.341Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "DEF456",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "846481",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "DEF456",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.343Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/254939/emitir",
+      "body": {
+        "medioPago": "Contado",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        }
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "cotizacion": {
+          "id": "254939",
+          "contratante": "Carlos Quispe Rojas",
+          "marca": "Toyota",
+          "modelo": "Yaris",
+          "placa": "ABC123",
+          "estado": "Emitida",
+          "poliza": "POL-54420647",
+          "plan": "Clasico",
+          "prima": 960,
+          "dni": "45879632",
+          "uso": "Particular",
+          "pasajeros": 4,
+          "medioPago": "Contado",
+          "cuotas": null,
+          "creadoEn": "2026-12-09T22:19:52.341Z",
+          "datosContratante": {
+            "dni": "45879632",
+            "numero": "987654321",
+            "nombre": "Carlos",
+            "apellidos": "Quispe Rojas",
+            "edad": 35
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/846481/emitir",
+      "body": {
+        "medioPago": "Contado",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        }
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "cotizacion": {
+          "id": "846481",
+          "contratante": "Carlos Quispe Rojas",
+          "marca": "Toyota",
+          "modelo": "Yaris",
+          "placa": "DEF456",
+          "estado": "Emitida",
+          "poliza": "POL-09016605",
+          "plan": "Clasico",
+          "prima": 960,
+          "dni": "45879632",
+          "uso": "Particular",
+          "pasajeros": 4,
+          "medioPago": "Contado",
+          "cuotas": null,
+          "creadoEn": "2026-12-09T22:19:52.343Z",
+          "datosContratante": {
+            "dni": "45879632",
+            "numero": "987654321",
+            "nombre": "Carlos",
+            "apellidos": "Quispe Rojas",
+            "edad": 35
+          }
+        }
+      }
+    }
+  }
+]

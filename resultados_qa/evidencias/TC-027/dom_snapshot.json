@@ -1,0 +1,21 @@
+{
+  "precargada": "UI1234",
+  "bandejaPrimeraFila": {
+    "id": "629405",
+    "contratante": "Ana Prueba",
+    "marca": "Kia",
+    "modelo": "Rio",
+    "placa": "XYZ789",
+    "estado": "Cotizada",
+    "poliza": null,
+    "plan": "Premium",
+    "prima": 1800,
+    "dni": "45879632",
+    "uso": "Particular",
+    "pasajeros": 5,
+    "medioPago": "Tarjeta",
+    "cuotas": 2,
+    "creadoEn": "2026-12-09T22:21:02.760Z",
+    "datosContratante": null
+  }
+}

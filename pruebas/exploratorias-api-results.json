@@ -1,0 +1,84 @@
+{
+  "HYP03 emitir bloqueada con placa ajena": {
+    "http": 409,
+    "msg": "La placa ya ha sido emitida",
+    "placaAntes": "AAA111",
+    "placaDespues": "ZZZ999",
+    "estado": "Cotizada"
+  },
+  "HYP07 edad": {
+    "35": "200 (emitida, edad guardada=35)",
+    "\"35.5\"": "400",
+    "\"-1\"": "400",
+    "\"abc\"": "400",
+    "\"0035\"": "200 (emitida, edad guardada=35)",
+    "\" 35 \"": "200 (emitida, edad guardada=35)",
+    "\"+35\"": "400",
+    "\"3e1\"": "400",
+    "\"\"": "400",
+    "\"１９\"": "400",
+    "null": "400",
+    "true": "400",
+    "[35]": "400"
+  },
+  "HYP08 placas": {
+    "\"abc123\"": "cotiza ok (placa guardada \"ABC123\"), validar-emision 409",
+    "\" ABC123 \"": "cotiza ok (placa guardada \"ABC123\"), validar-emision 409",
+    "\"ABC 123\"": "rechazada al cotizar 400",
+    "\"ABC12 \"": "rechazada al cotizar 400",
+    "\"ÁBC123\"": "rechazada al cotizar 400",
+    "\"ＡＢＣ123\"": "rechazada al cotizar 400",
+    "\"ABC123\\n\"": "cotiza ok (placa guardada \"ABC123\"), validar-emision 409",
+    "\"ABCI23\"": "cotiza ok (placa guardada \"ABCI23\"), validar-emision 200",
+    "\"ABC0O3\"": "cotiza ok (placa guardada \"ABC0O3\"), validar-emision 200"
+  },
+  "HYP09 nombre": {
+    "unicode": "201 contratante guardado=\"Ñuñez O'Connor 🚗…\" (17 car.)",
+    "80car": "201 contratante guardado=\"AAAAAAAAAAAAAAAAAAAA…\" (80 car.)",
+    "81car": "400 El nombre es obligatorio (máximo 80 caracteres)",
+    "200car": "400 El nombre es obligatorio (máximo 80 caracteres)",
+    "solo espacios": "400 El nombre es obligatorio (máximo 80 caracteres)",
+    "nul": "201 contratante guardado=\"Ana\u0000Soto…\" (8 car.)"
+  },
+  "HYP13 orden (creadas en paralelo)": "T00004,T00005,T00002,T00003,T00001",
+  "HYP13 orden (secuencial)": "S00005,S00004,S00003,S00002,S00001  creadas: S00001,S00002,S00003,S00004,S00005",
+  "HYP15 2 sesiones paralelas": {
+    "s1": 200,
+    "s2": 409,
+    "conPoliza": 1
+  },
+  "HYP06 6 rechazos": {
+    "idsDistintos": 1,
+    "polizas": [
+      null
+    ]
+  },
+  "HYP05 Tarjeta→Contado (cuotas=6 enviado)": {
+    "http": 200,
+    "medio": "Contado",
+    "cuotas": null
+  },
+  "CH03 robustez": {
+    "jsonInvalido": 400,
+    "cuerpoNulo": 400,
+    "arrayComoCuerpo": 400,
+    "camposTipoRaro": 400,
+    "pagina0": "200 items=1",
+    "paginaNegativa": 1,
+    "paginaTexto": 1,
+    "pagina999": "{\"page\":999,\"items\":0}",
+    "staticTraversal": [
+      404,
+      404,
+      404
+    ],
+    "metodoRaro": 404,
+    "resetSinPermisoExtra": "POST /api/test/reset con cualquier sesión borra todas las cotizaciones",
+    "emitirIdMalformado": 404
+  },
+  "CH03 60 logins fallidos seguidos": {
+    "ultimoHTTP": 401,
+    "loginValidoLuegoDeLosIntentos": 200,
+    "ms": 75
+  }
+}

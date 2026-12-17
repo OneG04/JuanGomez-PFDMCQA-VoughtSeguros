@@ -1,0 +1,26 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "ABC123",
+        "dni": "4587963A",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 400,
+      "body": {
+        "error": "El DNI debe tener 8 dígitos numéricos"
+      }
+    }
+  }
+]

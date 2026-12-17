@@ -1,0 +1,67 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/catalogo",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "planes": {
+          "Basico": {
+            "nombre": "Básico",
+            "prima": 480,
+            "beneficios": [
+              "Responsabilidad civil frente a terceros",
+              "Defensa legal"
+            ]
+          },
+          "Clasico": {
+            "nombre": "Clásico",
+            "prima": 960,
+            "beneficios": [
+              "Todo lo del Básico",
+              "Choque y robo total",
+              "Asistencia en carretera"
+            ]
+          },
+          "Premium": {
+            "nombre": "Premium",
+            "prima": 1800,
+            "beneficios": [
+              "Todo lo del Clásico",
+              "Daños parciales",
+              "Auto de reemplazo",
+              "Cobertura de lunas"
+            ]
+          }
+        },
+        "marcas": {
+          "Toyota": [
+            "Yaris",
+            "Corolla",
+            "Hilux"
+          ],
+          "Hyundai": [
+            "Accent",
+            "Tucson"
+          ],
+          "Kia": [
+            "Rio",
+            "Sportage"
+          ],
+          "Nissan": [
+            "Versa",
+            "Kicks"
+          ]
+        },
+        "usos": [
+          "Particular",
+          "Comercial",
+          "Servicio público"
+        ]
+      }
+    }
+  }
+]

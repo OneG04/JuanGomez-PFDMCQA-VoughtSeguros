@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingresar · Vought Seguros</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main class="centro">
+  <div class="card">
+    <h1>Portal Corredor<br><small style="font-weight:400;font-size:14px">Vought Seguros</small></h1>
+    <form id="f" novalidate>
+      <label for="usuario">Usuario</label><input id="usuario" name="usuario" autocomplete="username">
+      <label for="clave">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="current-password">
+      <div class="acciones"><button class="btn" id="btn" type="submit">Ingresar</button></div>
+      <div id="m" class="msg" role="alert"></div>
+    </form>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+<script>
+$('#f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('#m'); limpiar(m);
+  const usuario = $('#usuario').value, clave = $('#clave').value;
+  if (!usuario.trim() || !clave) return msg(m, 'Ingrese su usuario y contraseña (campos obligatorios)');
+  $('#btn').disabled = true;
+  const r = await api('/api/login', { method: 'POST', body: { usuario, clave } });
+  $('#btn').disabled = false;
+  if (!r.ok) return msg(m, r.data.error || 'No pudimos completar la operación. Intente nuevamente.');
+  location.replace('/dashboard');
+});
+</script>
+</body></html>

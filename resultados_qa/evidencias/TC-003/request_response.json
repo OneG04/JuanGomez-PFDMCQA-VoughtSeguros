@@ -1,0 +1,36 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "corredor01",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "noexiste99",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  }
+]

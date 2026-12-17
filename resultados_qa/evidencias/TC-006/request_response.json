@@ -1,0 +1,50 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "url": "/dashboard",
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 302,
+      "location": "/login",
+      "body": {}
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/ventas",
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 302,
+      "location": "/login",
+      "body": {}
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/cotizar",
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 302,
+      "location": "/login",
+      "body": {}
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/emitir/123456",
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 302,
+      "location": "/login",
+      "body": {}
+    }
+  }
+]

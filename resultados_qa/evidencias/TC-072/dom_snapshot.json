@@ -1,0 +1,11 @@
+{
+  "enter": {
+    "sel": true,
+    "aria": "true"
+  },
+  "espacio": {
+    "sel": true,
+    "aria": "true",
+    "basicoDes": true
+  }
+}

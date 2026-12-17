@@ -1,0 +1,5 @@
+{
+  "tipoInput": "password",
+  "longitudValor": 11,
+  "outerHTML": "<input id=\"clave\" name=\"clave\" type=\"password\" autocomplete=\"current-password\">"
+}

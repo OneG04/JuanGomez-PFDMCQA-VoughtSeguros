@@ -1,0 +1,11 @@
+{
+  "mensajes": [
+    "Usuario o contraseña incorrectos",
+    "Usuario o contraseña incorrectos",
+    "Usuario o contraseña incorrectos",
+    "Usuario o contraseña incorrectos",
+    "Usuario o contraseña incorrectos",
+    "Demasiados intentos fallidos. Espere un momento e intente nuevamente."
+  ],
+  "botonHabilitado": true
+}

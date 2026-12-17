@@ -1,0 +1,31 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "corredor01",
+        "clave": "***"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "nombre": "Corredor de pruebas"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/dashboard",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {}
+    }
+  }
+]

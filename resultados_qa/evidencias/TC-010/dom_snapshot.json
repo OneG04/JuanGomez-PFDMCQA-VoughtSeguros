@@ -1,0 +1,34 @@
+{
+  "columnas": [
+    "ID",
+    "Contratante",
+    "Marca",
+    "Placa",
+    "Estado",
+    "Nº de póliza",
+    "Acción"
+  ],
+  "filas": [
+    {
+      "id": "360265",
+      "placa": "COT001",
+      "estado": "Cotizada",
+      "poliza": "—",
+      "emitir": true
+    },
+    {
+      "id": "393775",
+      "placa": "REJ001",
+      "estado": "Rechazada",
+      "poliza": "—",
+      "emitir": true
+    },
+    {
+      "id": "483913",
+      "placa": "EMI001",
+      "estado": "Emitida",
+      "poliza": "POL-02999865",
+      "emitir": false
+    }
+  ]
+}

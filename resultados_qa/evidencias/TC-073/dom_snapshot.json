@@ -1,0 +1,13 @@
+{
+  "mensaje": "No pudimos conectar con el servidor. Revise su conexión e intente nuevamente.",
+  "botonDeshabilitado": false,
+  "rechazosSinManejar": 0,
+  "reintento": {
+    "pantallaFinal": true,
+    "poliza": "POL-25914558"
+  },
+  "loginSinRed": {
+    "mensaje": "No pudimos conectar con el servidor. Revise su conexión e intente nuevamente.",
+    "botonDeshabilitado": false
+  }
+}

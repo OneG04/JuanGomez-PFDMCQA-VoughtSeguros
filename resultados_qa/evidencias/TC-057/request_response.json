@@ -1,0 +1,119 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "ABC123",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "556312",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "ABC123",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.357Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/556312/emitir",
+      "body": {
+        "medioPago": "Tarjeta",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        },
+        "cuotas": "2"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 400,
+      "body": {
+        "error": "Ingrese los datos de la tarjeta"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/556312/emitir",
+      "body": {
+        "medioPago": "Tarjeta",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        },
+        "cuotas": "2",
+        "tarjeta": {
+          "numero": "************1111",
+          "titular": "CARLOS QUISPE",
+          "vencimiento": "12/30",
+          "cvv": "***"
+        }
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "cotizacion": {
+          "id": "556312",
+          "contratante": "Carlos Quispe Rojas",
+          "marca": "Toyota",
+          "modelo": "Yaris",
+          "placa": "ABC123",
+          "estado": "Emitida",
+          "poliza": "POL-89467045",
+          "plan": "Clasico",
+          "prima": 960,
+          "dni": "45879632",
+          "uso": "Particular",
+          "pasajeros": 4,
+          "medioPago": "Tarjeta",
+          "cuotas": 2,
+          "creadoEn": "2026-12-09T22:19:52.357Z",
+          "datosContratante": {
+            "dni": "45879632",
+            "numero": "987654321",
+            "nombre": "Carlos",
+            "apellidos": "Quispe Rojas",
+            "edad": 35
+          }
+        }
+      }
+    }
+  }
+]

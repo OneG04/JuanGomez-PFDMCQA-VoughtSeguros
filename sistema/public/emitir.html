@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emisión · Vought Seguros</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main>
+  <h1>Emisión de póliza vehicular</h1>
+  <div class="pasos" id="pasos"><span>1. Datos del contratante</span><span>2. Medio de pago</span><span>Póliza</span></div>
+  <div id="m" class="msg" role="alert"></div>
+
+  <section class="card" id="p1" hidden>
+    <h2>Paso 1: Datos del contratante</h2>
+    <p id="info" style="margin-top:0"></p>
+    <div class="fila">
+      <div><label for="dni">DNI</label><input id="dni" inputmode="numeric"></div>
+      <div><label for="numero">Número (celular)</label><input id="numero" inputmode="numeric"></div>
+    </div>
+    <div class="fila">
+      <div><label for="nombre">Nombre</label><input id="nombre"></div>
+      <div><label for="apellidos">Apellidos</label><input id="apellidos"></div>
+    </div>
+    <div class="fila">
+      <div><label for="edad">Edad</label><input id="edad" inputmode="numeric"></div>
+      <div><label for="placa">Placa (editable)</label><input id="placa"></div>
+    </div>
+    <div class="acciones"><a class="btn sec" href="/ventas">Cancelar</a><button class="btn" id="sig1" type="button">Continuar</button></div>
+  </section>
+
+  <section class="card" id="p2" hidden>
+    <h2>Paso 2: Medio de pago</h2>
+    <p style="margin-top:0">El medio de pago viene de la cotización; puede cambiarlo si el contratante lo decide.</p>
+    <label for="medio">Medio de pago</label>
+    <select id="medio"><option>Contado</option><option>Tarjeta</option></select>
+    <div id="bloque-tarjeta" hidden>
+      <label for="cuotas">Cuotas sin intereses (0 y 1 = pago directo)</label><select id="cuotas"></select>
+      <label for="tnum">Número de tarjeta</label><input id="tnum" inputmode="numeric" autocomplete="off" placeholder="16 dígitos">
+      <label for="ttit">Titular</label><input id="ttit" autocomplete="off">
+      <div class="fila">
+        <div><label for="tven">Vencimiento (MM/AA)</label><input id="tven" autocomplete="off" placeholder="12/28"></div>
+        <div><label for="tcvv">CVV</label><input id="tcvv" type="password" autocomplete="off" inputmode="numeric"></div>
+      </div>
+    </div>
+    <div class="acciones"><button class="btn sec" id="atras" type="button">Atrás</button><button class="btn rojo" id="emitir" type="button">Emitir póliza</button></div>
+  </section>
+
+  <section class="card" id="fin" hidden>
+    <h2 id="fin-titulo"></h2>
+    <p id="fin-poliza" class="poliza"></p>
+    <dl id="fin-detalle"></dl>
+    <div class="acciones"><a class="btn" href="/ventas">Ir a Venta vehicular</a></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+encabezado();
+const id = location.pathname.split('/').pop();
+const val = (i) => $('#' + i).value;
+let cot = null;
+function paso(n) {
+  ['p1', 'p2', 'fin'].forEach((x, i) => { $('#' + x).hidden = i + 1 !== n; });
+  [...$('#pasos').children].forEach((s, i) => s.classList.toggle('act', i + 1 === n));
+}
+function mostrarFin(c, titulo) {
+  $('#fin-titulo').textContent = titulo;
+  $('#fin-poliza').textContent = c.poliza;
+  $('#fin-detalle').innerHTML = [['Estado', c.estado], ['Cotización', c.id], ['Contratante', c.contratante], ['Placa', c.placa],
+    ['Pago', c.medioPago === 'Contado' ? 'Contado' : 'Tarjeta (datos no almacenados)']].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  limpiar($('#m')); paso(3);
+}
+function toggleTarjeta() { $('#bloque-tarjeta').hidden = val('medio') !== 'Tarjeta'; }
+$('#medio').addEventListener('change', toggleTarjeta);
+$('#cuotas').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<option>${n}</option>`).join('');
+
+(async () => {
+  // RN-02/RN-06: revalida al abrir (acceso directo por URL o botón Atrás)
+  const r = await api(`/api/cotizaciones/${id}/validar-emision`);
+  if (!r.ok) { paso(0); return msg($('#m'), (r.data.error || 'No pudimos completar la operación.') + ' ' , 'error'), $('#m').insertAdjacentHTML('beforeend', '<a href="/ventas">Volver a Venta vehicular</a>'); }
+  cot = r.data.cotizacion;
+  $('#info').textContent = `Cotización ${cot.id} · Plan ${cot.plan} · Placa ${cot.placa}`;
+  $('#dni').value = cot.dni; $('#nombre').value = cot.contratante; $('#placa').value = cot.placa; // precarga (RF-14)
+  $('#medio').value = cot.medioPago; // herencia automática (RF-15)
+  if (cot.cuotas !== null) $('#cuotas').value = cot.cuotas;
+  toggleTarjeta(); paso(1);
+})();
+
+$('#sig1').addEventListener('click', () => {
+  for (const [k, n] of [['dni', 'DNI'], ['numero', 'Número'], ['nombre', 'Nombre'], ['apellidos', 'Apellidos'], ['edad', 'Edad'], ['placa', 'Placa']])
+    if (!val(k).trim()) return msg($('#m'), `${n} es obligatorio`);
+  limpiar($('#m')); paso(2);
+});
+// FIND-04: Enter en un campo de texto activa la acción principal del paso (como el botón "Continuar")
+document.querySelectorAll('main section').forEach((sec) => sec.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  const principal = sec.querySelector('.btn:not(.sec)'); if (principal && !principal.disabled) { e.preventDefault(); principal.click(); }
+}));
+$('#atras').addEventListener('click', () => { limpiar($('#m')); paso(1); });
+
+$('#emitir').addEventListener('click', async () => {
+  limpiar($('#m'));
+  $('#emitir').disabled = true; // evita doble envío
+  const medio = val('medio');
+  const body = { placa: val('placa'), medioPago: medio,
+    contratante: { dni: val('dni'), numero: val('numero'), nombre: val('nombre'), apellidos: val('apellidos'), edad: val('edad') } };
+  if (medio === 'Tarjeta') {
+    body.cuotas = val('cuotas');
+    body.tarjeta = { numero: val('tnum'), titular: val('ttit'), vencimiento: val('tven'), cvv: val('tcvv') };
+  }
+  const r = await api(`/api/cotizaciones/${id}/emitir`, { method: 'POST', body });
+  // RNF-02: se borran los datos de tarjeta del formulario apenas se envían
+  ['tnum', 'ttit', 'tven', 'tcvv'].forEach((x) => { $('#' + x).value = ''; });
+  $('#emitir').disabled = false;
+  if (r.status === 200 && r.data.ok) return mostrarFin(r.data.cotizacion, 'Póliza emitida correctamente');
+  if (r.status === 0) {
+    // FIND-01: se cortó la conexión; la emisión pudo haberse completado en el servidor → se consulta el estado real
+    const g = await api(`/api/cotizaciones/${id}`);
+    if (g.ok && g.data.estado === 'Emitida') return mostrarFin(g.data, 'Póliza emitida correctamente (recuperada tras un corte de conexión)');
+    return msg($('#m'), r.data.error);
+  }
+  msg($('#m'), r.data.error || 'No pudimos completar la operación. Intente nuevamente.');
+  if (r.status === 402) $('#m').insertAdjacentHTML('beforeend', ' La cotización quedó en estado Rechazada; puede reintentar desde esta pantalla o desde Venta vehicular.');
+});
+</script>
+</body></html>

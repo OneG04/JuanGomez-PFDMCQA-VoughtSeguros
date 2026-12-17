@@ -1,0 +1,12 @@
+{
+  "bandeja": {
+    "href": "/cotizar",
+    "ruta": "/cotizar",
+    "vacio": true
+  },
+  "dashboard": {
+    "href": "/cotizar",
+    "ruta": "/cotizar",
+    "vacio": true
+  }
+}

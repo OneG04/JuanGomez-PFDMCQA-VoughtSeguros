@@ -1,0 +1,19 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "' OR 1=1 --",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  }
+]

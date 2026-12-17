@@ -1,0 +1,5 @@
+{
+  "mensaje": "Ingrese su usuario y contraseña (campos obligatorios)",
+  "ruta": "/login",
+  "peticiones": 0
+}

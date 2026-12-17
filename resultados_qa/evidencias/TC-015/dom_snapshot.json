@@ -1,0 +1,16 @@
+{
+  "filas": [
+    {
+      "estado": "Cotizada",
+      "emitir": true
+    },
+    {
+      "estado": "Rechazada",
+      "emitir": true
+    },
+    {
+      "estado": "Emitida",
+      "emitir": false
+    }
+  ]
+}

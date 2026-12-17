@@ -1,0 +1,139 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "Usuario o contraseña incorrectos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 429,
+      "body": {
+        "error": "Demasiados intentos fallidos. Espere un momento e intente nuevamente."
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "bloqueo1796854792460",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 429,
+      "body": {
+        "error": "Demasiados intentos fallidos. Espere un momento e intente nuevamente."
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/login",
+      "body": {
+        "usuario": "corredor01",
+        "clave": "***"
+      },
+      "cookie": "ninguna"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "nombre": "Corredor de pruebas"
+      }
+    }
+  }
+]

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nueva cotización · Vought Seguros</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main>
+  <h1>Nueva cotización vehicular</h1>
+  <div class="pasos" id="pasos"><span>1. Contratante y plan</span><span>2. Vehículo</span><span>3. Forma de pago</span><span>Resumen</span></div>
+  <div id="m" class="msg" role="alert"></div>
+
+  <section class="card" id="p1">
+    <h2>Paso 1: Contratante y plan</h2>
+    <div class="fila">
+      <div><label for="placa">Placa</label><input id="placa" placeholder="ABC123"></div>
+      <div><label for="dni">DNI</label><input id="dni" placeholder="8 dígitos" inputmode="numeric"></div>
+    </div>
+    <label for="nombre">Nombre del contratante</label><input id="nombre">
+    <label>Plan</label>
+    <div class="planes" id="planes" role="radiogroup" aria-label="Plan de seguro"></div>
+    <div class="acciones"><button class="btn" id="sig1" type="button">Continuar</button></div>
+  </section>
+
+  <section class="card" id="p2" hidden>
+    <h2>Paso 2: Datos del vehículo</h2>
+    <div class="fila">
+      <div><label for="placa2">Placa (editable)</label><input id="placa2"></div>
+      <div><label for="pasajeros">Número de pasajeros</label><select id="pasajeros"></select></div>
+    </div>
+    <div class="fila">
+      <div><label for="marca">Marca</label><select id="marca"></select></div>
+      <div><label for="modelo">Modelo</label><select id="modelo"></select></div>
+    </div>
+    <label for="uso">Uso del vehículo</label><select id="uso"></select>
+    <div class="acciones"><button class="btn sec" id="atras2" type="button">Atrás</button><button class="btn" id="sig2" type="button">Continuar</button></div>
+  </section>
+
+  <section class="card" id="p3" hidden>
+    <h2>Paso 3: Forma de pago</h2>
+    <label for="medio">Forma de pago</label>
+    <select id="medio"><option value="">Seleccione</option><option>Contado</option><option>Tarjeta</option></select>
+    <label for="cuotas">Cuotas sin intereses (0 y 1 = pago directo)</label>
+    <select id="cuotas" disabled></select>
+    <div class="acciones"><button class="btn sec" id="atras3" type="button">Atrás</button><button class="btn" id="fin" type="button">Finalizar cotización</button></div>
+  </section>
+
+  <section class="card" id="res" hidden>
+    <h2>Resumen de la cotización</h2>
+    <dl id="detalle"></dl>
+    <div class="acciones">
+      <a class="btn rojo" id="continuar-emision" href="#">Continuar a emisión</a>
+      <a class="btn sec" id="ir-ventas" href="/ventas">Ir a Venta vehicular</a>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+<script>
+encabezado();
+let cat = null, plan = null, cot = null;
+const val = (id) => $('#' + id).value;
+const opciones = (arr, ph) => `<option value="">${ph}</option>` + arr.map((v) => `<option>${esc(v)}</option>`).join('');
+function paso(n) {
+  ['p1', 'p2', 'p3', 'res'].forEach((id, i) => { $('#' + id).hidden = i + 1 !== n; });
+  [...$('#pasos').children].forEach((s, i) => s.classList.toggle('act', i + 1 === n));
+  limpiar($('#m'));
+}
+(async () => {
+  const r = await api('/api/catalogo'); cat = r.data;
+  $('#planes').innerHTML = Object.entries(cat.planes).map(([k, p]) =>
+    `<div class="plan" data-plan="${k}" tabindex="0" role="radio" aria-checked="false"><h3>${esc(p.nombre)}</h3><div class="prima">S/ ${p.prima.toLocaleString('es-PE')} <small>anual</small></div>
+     <ul>${p.beneficios.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('');
+  $('#marca').innerHTML = opciones(Object.keys(cat.marcas), 'Seleccione');
+  $('#modelo').innerHTML = opciones([], 'Seleccione la marca');
+  $('#uso').innerHTML = opciones(cat.usos, 'Seleccione');
+  $('#pasajeros').innerHTML = opciones([1, 2, 3, 4, 5, 6, 7, 8], 'Seleccione');
+  $('#cuotas').innerHTML = opciones([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'Seleccione');
+  paso(1);
+})();
+// FIND-03: los planes se pueden elegir con clic, Enter o Espacio y exponen su estado a lectores de pantalla
+function elegirPlan(el) {
+  plan = el.dataset.plan;
+  document.querySelectorAll('.plan').forEach((x) => { x.classList.toggle('sel', x === el); x.setAttribute('aria-checked', String(x === el)); });
+}
+$('#planes').addEventListener('click', (e) => { const el = e.target.closest('.plan'); if (el) elegirPlan(el); });
+$('#planes').addEventListener('keydown', (e) => {
+  const el = e.target.closest('.plan');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); elegirPlan(el); }
+});
+$('#marca').addEventListener('change', () => { $('#modelo').innerHTML = opciones(cat.marcas[val('marca')] || [], 'Seleccione'); });
+$('#medio').addEventListener('change', () => { const t = val('medio') === 'Tarjeta'; $('#cuotas').disabled = !t; if (!t) $('#cuotas').value = ''; });
+
+$('#sig1').addEventListener('click', () => {
+  if (!val('placa').trim() || !val('dni').trim() || !val('nombre').trim()) return msg($('#m'), 'Complete placa, DNI y nombre del contratante');
+  if (!plan) return msg($('#m'), 'Seleccione un plan');
+  if (!/^[A-Za-z0-9]{6}$/.test(val('placa').trim())) return msg($('#m'), 'La placa debe tener 6 caracteres entre letras y números, sin símbolos');
+  if (!/^\d{8}$/.test(val('dni').trim())) return msg($('#m'), 'El DNI debe tener 8 dígitos numéricos');
+  if (!val('placa2')) $('#placa2').value = val('placa').trim().toUpperCase();
+  paso(2);
+});
+$('#atras2').addEventListener('click', () => paso(1));
+$('#sig2').addEventListener('click', () => {
+  if (!/^[A-Za-z0-9]{6}$/.test(val('placa2').trim())) return msg($('#m'), 'La placa debe tener 6 caracteres entre letras y números, sin símbolos');
+  if (!val('marca') || !val('modelo') || !val('uso') || !val('pasajeros')) return msg($('#m'), 'Complete marca, modelo, uso y número de pasajeros');
+  paso(3);
+});
+$('#atras3').addEventListener('click', () => paso(2));
+$('#fin').addEventListener('click', async () => {
+  if (!val('medio')) return msg($('#m'), 'Seleccione la forma de pago');
+  if (val('medio') === 'Tarjeta' && val('cuotas') === '') return msg($('#m'), 'Seleccione el número de cuotas (0 a 10)');
+  $('#fin').disabled = true; // evita doble envío
+  const r = await api('/api/cotizaciones', { method: 'POST', body: {
+    placa: val('placa2'), dni: val('dni'), nombre: val('nombre'), plan, marca: val('marca'), modelo: val('modelo'), uso: val('uso'),
+    pasajeros: val('pasajeros'), medioPago: val('medio'), cuotas: val('medio') === 'Tarjeta' ? val('cuotas') : undefined } });
+  $('#fin').disabled = false;
+  if (!r.ok) return msg($('#m'), r.data.error || 'No pudimos completar la operación. Intente nuevamente.');
+  cot = r.data;
+  const pago = cot.medioPago === 'Contado' ? 'Contado' : `Tarjeta · ${cot.cuotas <= 1 ? 'pago directo' : cot.cuotas + ' cuotas sin intereses'}`;
+  $('#detalle').innerHTML = [['ID de cotización', cot.id], ['Estado', cot.estado], ['Nº de póliza', '—'], ['Contratante', cot.contratante], ['DNI', cot.dni],
+    ['Plan', cat.planes[cot.plan].nombre + ' · S/ ' + cot.prima.toLocaleString('es-PE') + ' anual'], ['Placa', cot.placa], ['Vehículo', cot.marca + ' ' + cot.modelo],
+    ['Uso', cot.uso], ['Pasajeros', cot.pasajeros], ['Forma de pago', pago]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  paso(4);
+});
+// FIND-04: Enter en un campo de texto activa la acción principal del paso (como el botón "Continuar")
+document.querySelectorAll('main section').forEach((sec) => sec.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  const principal = sec.querySelector('.btn:not(.sec)'); if (principal && !principal.disabled) { e.preventDefault(); principal.click(); }
+}));
+$('#continuar-emision').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const r = await api(`/api/cotizaciones/${cot.id}/validar-emision`);
+  if (r.ok) return location.href = '/emitir/' + cot.id;
+  msg($('#m'), r.data.error || 'No pudimos completar la operación. Intente nuevamente.');
+});
+</script>
+</body></html>

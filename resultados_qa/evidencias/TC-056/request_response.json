@@ -1,0 +1,89 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "ABC123",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Tarjeta",
+        "cuotas": "4"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "974503",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "ABC123",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Tarjeta",
+        "cuotas": 4,
+        "creadoEn": "2026-12-09T22:19:52.351Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/974503/emitir",
+      "body": {
+        "medioPago": "Contado",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        }
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "cotizacion": {
+          "id": "974503",
+          "contratante": "Carlos Quispe Rojas",
+          "marca": "Toyota",
+          "modelo": "Yaris",
+          "placa": "ABC123",
+          "estado": "Emitida",
+          "poliza": "POL-72336041",
+          "plan": "Clasico",
+          "prima": 960,
+          "dni": "45879632",
+          "uso": "Particular",
+          "pasajeros": 4,
+          "medioPago": "Contado",
+          "cuotas": null,
+          "creadoEn": "2026-12-09T22:19:52.351Z",
+          "datosContratante": {
+            "dni": "45879632",
+            "numero": "987654321",
+            "nombre": "Carlos",
+            "apellidos": "Quispe Rojas",
+            "edad": 35
+          }
+        }
+      }
+    }
+  }
+]

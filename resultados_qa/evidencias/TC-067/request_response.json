@@ -1,0 +1,116 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "ABC123",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "291701",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "ABC123",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.426Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cotizaciones/000001",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Cotización no encontrada"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cotizaciones/999999",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Cotización no encontrada"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cotizaciones/abc",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Cotización no encontrada"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cotizaciones/..%2F1",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Cotización no encontrada"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/000001/emitir",
+      "body": {
+        "medioPago": "Contado",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        }
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Cotización no encontrada"
+      }
+    }
+  }
+]

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venta vehicular · Vought Seguros</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h1>Venta vehicular</h1>
+    <a class="btn" id="btn-nueva" href="/cotizar">Nueva cotización</a>
+  </div>
+  <div id="m" class="msg" role="alert"></div>
+  <div class="card">
+    <table>
+      <thead><tr><th>ID</th><th>Contratante</th><th>Marca</th><th>Placa</th><th>Estado</th><th>Nº de póliza</th><th>Acción</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <p id="vacio" style="display:none">Aún no tienes cotizaciones.</p>
+    <div class="paginacion" id="pag"></div>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+<script>
+encabezado();
+let pagina = 1;
+async function cargar(p) {
+  pagina = p;
+  const r = await api('/api/cotizaciones?page=' + p);
+  if (!r.ok) return msg($('#m'), r.data.error || 'No pudimos cargar las cotizaciones.');
+  const { items, totalPages, page } = r.data;
+  $('#vacio').style.display = items.length ? 'none' : 'block';
+  $('#filas').innerHTML = items.map((c) => `<tr data-id="${esc(c.id)}">
+    <td data-label="ID">${esc(c.id)}</td><td data-label="Contratante">${esc(c.contratante)}</td><td data-label="Marca">${esc(c.marca)}</td><td data-label="Placa">${esc(c.placa)}</td>
+    <td data-label="Estado"><span class="badge b-${esc(c.estado)}">${esc(c.estado)}</span></td>
+    <td data-label="Nº de póliza">${c.poliza ? esc(c.poliza) : '—'}</td>
+    <td data-label="Acción">${c.estado === 'Emitida' ? '' : `<button class="btn rojo" data-emitir="${esc(c.id)}">EMITIR</button>`}</td></tr>`).join('');
+  $('#pag').innerHTML = totalPages > 1 ? Array.from({ length: totalPages }, (_, i) =>
+    `<button class="${i + 1 === page ? 'act' : ''}" data-p="${i + 1}">${i + 1}</button>`).join('') : '';
+}
+document.addEventListener('click', async (e) => {
+  const p = e.target.dataset.p, id = e.target.dataset.emitir;
+  if (p) cargar(parseInt(p, 10));
+  if (id) {
+    e.target.disabled = true; // evita doble clic
+    const r = await api(`/api/cotizaciones/${id}/validar-emision`);
+    if (r.ok) return location.href = '/emitir/' + id;
+    e.target.disabled = false;
+    msg($('#m'), r.data.error || 'No pudimos completar la operación. Intente nuevamente.');
+    window.scrollTo(0, 0);
+  }
+});
+cargar(1);
+</script>
+</body></html>

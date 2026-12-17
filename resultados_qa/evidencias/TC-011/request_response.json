@@ -1,0 +1,190 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "AAA111",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "350483",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "AAA111",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.019Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "BBB222",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "169493",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "BBB222",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.021Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "CCC333",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Contado"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "055762",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "CCC333",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Contado",
+        "cuotas": null,
+        "creadoEn": "2026-12-09T22:19:52.024Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cotizaciones",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "055762",
+            "contratante": "Carlos Quispe Rojas",
+            "marca": "Toyota",
+            "modelo": "Yaris",
+            "placa": "CCC333",
+            "estado": "Cotizada",
+            "poliza": null,
+            "plan": "Clasico",
+            "prima": 960,
+            "dni": "45879632",
+            "uso": "Particular",
+            "pasajeros": 4,
+            "medioPago": "Contado",
+            "cuotas": null,
+            "creadoEn": "2026-12-09T22:19:52.024Z",
+            "datosContratante": null
+          },
+          {
+            "id": "169493",
+            "contratante": "Carlos Quispe Rojas",
+            "marca": "Toyota",
+            "modelo": "Yaris",
+            "placa": "BBB222",
+            "estado": "Cotizada",
+            "poliza": null,
+            "plan": "Clasico",
+            "prima": 960,
+            "dni": "45879632",
+            "uso": "Particular",
+            "pasajeros": 4,
+            "medioPago": "Contado",
+            "cuotas": null,
+            "creadoEn": "2026-12-09T22:19:52.021Z",
+            "datosContratante": null
+          },
+          {
+            "id": "350483",
+            "contratante": "Carlos Quispe Rojas",
+            "marca": "Toyota",
+            "modelo": "Yaris",
+            "placa": "AAA111",
+            "estado": "Cotizada",
+            "poliza": null,
+            "plan": "Clasico",
+            "prima": 960,
+            "dni": "45879632",
+            "uso": "Particular",
+            "pasajeros": 4,
+            "medioPago": "Contado",
+            "cuotas": null,
+            "creadoEn": "2026-12-09T22:19:52.019Z",
+            "datosContratante": null
+          }
+        ],
+        "page": 1,
+        "totalPages": 1,
+        "total": 3
+      }
+    }
+  }
+]

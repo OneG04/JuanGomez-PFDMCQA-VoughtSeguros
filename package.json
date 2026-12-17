@@ -1,0 +1,23 @@
+{
+  "name": "vought-seguros-automatizacion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatizacion BDD (Cucumber + Playwright + TypeScript) del Portal Corredor Vought Seguros",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:web": "cucumber-js --tags \"@web\"",
+    "test:api": "cucumber-js --tags \"@api\"",
+    "test:contado": "cucumber-js --tags \"@contado\"",
+    "test:tarjeta": "cucumber-js --tags \"@tarjeta\"",
+    "instalar:navegadores": "playwright install chromium",
+    "sistema": "node sistema/server.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

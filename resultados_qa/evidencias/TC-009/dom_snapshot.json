@@ -1,0 +1,6 @@
+{
+  "trasLogout": "/login",
+  "trasAtras": "/login",
+  "pantallaInternaVisible": false,
+  "apiSinSesion": 401
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inicio · Vought Seguros</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main>
+  <h1>Bienvenido</h1>
+  <div class="tiles">
+    <a class="tile" id="op-venta" href="/ventas"><h2>Venta vehicular</h2><p>Consulta tus cotizaciones y emite pólizas.</p></a>
+    <a class="tile" id="op-cotizar" href="/cotizar"><h2>Nueva cotización</h2><p>Cotiza un seguro vehicular para tu cliente.</p></a>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+<script>encabezado(); api('/api/catalogo'); /* valida sesión */</script>
+</body></html>

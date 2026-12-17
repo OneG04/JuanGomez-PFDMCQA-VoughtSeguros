@@ -1,0 +1,100 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones",
+      "body": {
+        "placa": "ABC123",
+        "dni": "45879632",
+        "nombre": "Carlos Quispe Rojas",
+        "plan": "Clasico",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "uso": "Particular",
+        "pasajeros": "4",
+        "medioPago": "Tarjeta",
+        "cuotas": "3"
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "760449",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "ABC123",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Tarjeta",
+        "cuotas": 3,
+        "creadoEn": "2026-12-09T22:19:52.371Z",
+        "datosContratante": null
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/cotizaciones/760449/emitir",
+      "body": {
+        "medioPago": "Tarjeta",
+        "contratante": {
+          "dni": "45879632",
+          "numero": "987654321",
+          "nombre": "Carlos",
+          "apellidos": "Quispe Rojas",
+          "edad": "35"
+        },
+        "cuotas": "3",
+        "tarjeta": {
+          "numero": "************1111",
+          "titular": "CARLOS QUISPE",
+          "vencimiento": "12/30",
+          "cvv": "***"
+        }
+      },
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 400,
+      "body": {
+        "error": "El número de tarjeta debe tener 16 dígitos"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "GET",
+      "url": "/api/cotizaciones/760449",
+      "cookie": "sid=***"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "760449",
+        "contratante": "Carlos Quispe Rojas",
+        "marca": "Toyota",
+        "modelo": "Yaris",
+        "placa": "ABC123",
+        "estado": "Cotizada",
+        "poliza": null,
+        "plan": "Clasico",
+        "prima": 960,
+        "dni": "45879632",
+        "uso": "Particular",
+        "pasajeros": 4,
+        "medioPago": "Tarjeta",
+        "cuotas": 3,
+        "creadoEn": "2026-12-09T22:19:52.371Z",
+        "datosContratante": null
+      }
+    }
+  }
+]

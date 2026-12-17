@@ -1,0 +1,8 @@
+{
+  "atras": "/ventas",
+  "mensaje": "Esta cotización ya fue emitida Volver a Venta vehicular",
+  "formularioVisible": false,
+  "polizaOriginal": "POL-89994872",
+  "polizaActual": "POL-89994872",
+  "reenvioApi": 409
+}

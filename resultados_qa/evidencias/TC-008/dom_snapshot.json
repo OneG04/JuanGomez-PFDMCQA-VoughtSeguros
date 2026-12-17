@@ -1,0 +1,16 @@
+{
+  "opciones": [
+    {
+      "opcion": "Venta vehicular",
+      "visible": true,
+      "ruta": "/ventas",
+      "esperada": "/ventas"
+    },
+    {
+      "opcion": "Nueva cotización",
+      "visible": true,
+      "ruta": "/cotizar",
+      "esperada": "/cotizar"
+    }
+  ]
+}
